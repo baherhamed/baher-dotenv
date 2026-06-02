@@ -1,0 +1,53 @@
+{
+  "name": "baher-workspace",
+  "version": "0.0.0",
+  "license": "MIT",
+  "scripts": {
+    "nx": "npx nx",
+    "lint": "npx nx lint baher-dotenv",
+    "local-registry": "npx nx local-registry",
+    "reset-nx": "npx nx reset",
+    "clean": "npm run reset-nx && if exist dist rmdir /s /q dist",
+    "version-dotenv": "npm version patch --prefix dotenv --no-git-tag-version",
+    "build-dotenv": "npx nx build baher-dotenv",
+    "release-dotenv": "npm run clean && npm run version-dotenv && npm run build-dotenv && node release-tools.cjs",
+    "release": "npm run lint && npm run release-dotenv"
+  },
+  "private": true,
+  "devDependencies": {
+    "@eslint/js": "^9.8.0",
+    "@nx/eslint": "22.7.5",
+    "@nx/eslint-plugin": "22.7.5",
+    "@nx/js": "^22.7.5",
+    "@swc-node/register": "~1.11.1",
+    "@swc/core": "~1.15.5",
+    "@swc/helpers": "~0.5.18",
+    "@types/node": "20.19.9",
+    "eslint": "^9.8.0",
+    "eslint-config-prettier": "^10.0.0",
+    "jsonc-eslint-parser": "^2.1.0",
+    "nx": "22.7.5",
+    "prettier": "~3.6.2",
+    "tslib": "^2.3.0",
+    "typescript": "~5.9.2",
+    "typescript-eslint": "^8.40.0",
+    "verdaccio": "^6.3.2"
+  },
+  "workspaces": [
+    "dotenv"
+  ],
+  "dependencies": {},
+  "nx": {
+    "includedScripts": [],
+    "targets": {
+      "local-registry": {
+        "executor": "@nx/js:verdaccio",
+        "options": {
+          "port": 4873,
+          "config": ".verdaccio/config.yml",
+          "storage": "tmp/local-registry/storage"
+        }
+      }
+    }
+  }
+}
