@@ -23,8 +23,45 @@ function prepareDistPackage() {
   const packageJson = JSON.parse(fs.readFileSync(sourcePackagePath, 'utf8'));
 
   packageJson.name = 'baher-dotenv';
+  packageJson.description =
+    'A lightweight TypeScript library for type-safe Node.js environment configuration.';
+  packageJson.license = 'MIT';
+  packageJson.author = 'Baher Hamed';
+
   packageJson.main = './index.js';
+  packageJson.module = './index.js';
   packageJson.types = './index.d.ts';
+
+  packageJson.exports = {
+    './package.json': './package.json',
+    '.': {
+      types: './index.d.ts',
+      import: './index.js',
+      default: './index.js',
+    },
+  };
+
+  packageJson.files = [
+    '**/*.js',
+    '**/*.d.ts',
+    '**/*.d.ts.map',
+    'README.md',
+    'LICENSE',
+    'docs',
+  ];
+
+  packageJson.keywords = [
+    'dotenv',
+    'env',
+    'environment',
+    'environment-variables',
+    'nodejs',
+    'typescript',
+    'type-safe',
+    'configuration',
+    'config',
+    'process-env',
+  ];
 
   packageJson.repository = {
     type: 'git',
@@ -37,15 +74,6 @@ function prepareDistPackage() {
 
   packageJson.homepage = 'https://github.com/baherhamed/baher-dotenv#readme';
 
-  packageJson.files = [
-    '**/*.js',
-    '**/*.d.ts',
-    '**/*.d.ts.map',
-    'README.md',
-    'LICENSE',
-    'docs',
-  ];
-
   delete packageJson.scripts;
   delete packageJson.devDependencies;
   delete packageJson.private;
@@ -54,7 +82,7 @@ function prepareDistPackage() {
   fs.writeFileSync(
     path.join(distPath, 'package.json'),
     JSON.stringify(packageJson, null, 2),
-    'utf8'
+    'utf8',
   );
 
   if (fs.existsSync(sourceReadmePath)) {
@@ -92,8 +120,7 @@ function createGitTag() {
   try {
     try {
       execSync(`git tag -d ${version}`, { stdio: 'ignore' });
-    // eslint-disable-next-line @typescript-eslint/no-unused-vars
-    } catch (error) {
+    } catch {
       // Ignore if local tag does not exist
     }
 
@@ -124,6 +151,18 @@ function createRelease() {
     console.error('Process failed:', error.message);
     process.exit(1);
   }
+}
+
+if (process.argv.includes('--prepare-only')) {
+  try {
+    prepareDistPackage();
+  } catch (error) {
+    // eslint-disable-next-line no-restricted-syntax
+    console.error('Prepare failed:', error.message);
+    process.exit(1);
+  }
+
+  process.exit(0);
 }
 
 createRelease();
