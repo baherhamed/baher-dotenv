@@ -21,7 +21,7 @@ Type-safe environment configuration loader for Node.js.
 
 ---
 
-## 🇺🇸 English
+##English
 
 ## Overview
 
@@ -191,7 +191,7 @@ dotenv/
 
 MIT License.
 
-See [LICENSE](../../LICENSE).
+See [LICENSE](../LICENSE).
 
 ---
 
@@ -365,4 +365,4 @@ dotenv/
 
 رخصة MIT.
 
-راجع ملف [LICENSE](../../LICENSE).
+راجع ملف [LICENSE](../LICENSE).
